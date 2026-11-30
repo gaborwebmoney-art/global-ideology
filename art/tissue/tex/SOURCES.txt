@@ -1,0 +1,16 @@
+board: procedural
+paper: procedural
+paper-ochre: procedural
+paper-red: procedural
+paper-blue: procedural
+paper-ink: procedural
+grass: procedural
+meadow: procedural
+sage: procedural
+forest: procedural
+sand: procedural
+beach: procedural
+rock: procedural
+snow: procedural
+sea: procedural
+shallow: procedural

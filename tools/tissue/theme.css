@@ -1,0 +1,256 @@
+/* ===== v41 painted-tissue theme. Source: tools/tissue/theme.css, injected by tools/tissue/inject.py. Scoped to html.tissue. ===== */
+@font-face{font-family:'Alegreya';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/alegreya-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/alegreya-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/alegreya-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-weight:400;font-style:italic;font-display:swap;src:url(fonts/alegreya-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Caveat Brush';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/caveat-brush-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'UgGlyphs';font-weight:100 900;font-style:normal;font-display:block;src:url(fonts/ug-glyphs.woff2) format('woff2');unicode-range:U+2605,U+2606,U+2715,U+2717,U+2713,U+25B2,U+25BC,U+25B8,U+25B6,U+203A,U+2192,U+2190,U+26A0,U+24D8,U+25CF,U+25CB,U+266B,U+2630,U+22EF}
+html.tissue {
+  color-scheme: light;
+  --ink: #f2ede1;          /* page ground: bristol board */
+  --panel: #fbf8f0;        /* cream tissue */
+  --panel-2: #f1e9d8;
+  --grid: #e2d8c4;
+  --line: #b6a386;         /* soft crayon brown */
+  --text: #2d2118;
+  --muted: #6f5d4b;
+  --star: #c9851c;
+  --you: #cf4a2c;          /* Ug: red-orange tissue */
+  --you-dim: rgba(207, 74, 44, .13);
+  --wo: #355a9c;           /* the Council: ultramarine */
+  --wo-dim: rgba(53, 90, 156, .13);
+  --danger: #a8321f;
+  --ok: #5c8a35;
+  --good: #5c8a35;
+  --warn: #c07d1c;
+  --al0: #8a5fb3;
+  --display: 'UgGlyphs', 'Caveat Brush', 'Comic Sans MS', cursive;
+  --body: 'UgGlyphs', 'Alegreya', Georgia, 'Times New Roman', serif;
+  --mono: 'UgGlyphs', 'Alegreya', Georgia, serif;
+  --tp: url(art/tissue/ui/tile-paper.webp);
+  --torn: url(art/tissue/ui/panel-paper.png);
+}
+html.tissue, html.tissue body { background: #f2ede1 url(art/tissue/ui/tile-board.webp) repeat; background-size: 512px; }
+html.tissue body { font-size: 15px; line-height: 1.4; font-variant-numeric: lining-nums tabular-nums; }
+/* no tracked caps anywhere: labels are hand-lettered, sentence case */
+html.tissue *, html.tissue *::before, html.tissue *::after { letter-spacing: normal !important; text-transform: none !important; }
+html.tissue ::selection { background: rgba(207, 74, 44, .25); }
+
+/* ---------- torn tissue surfaces (9-slice edge + tiled paint) ---------- */
+html.tissue .side, html.tissue .feed, html.tissue .meter, html.tissue .wire, html.tissue .sheet,
+html.tissue .alert, html.tissue .tile, html.tissue #wtCard, html.tissue .gitoast, html.tissue .layers:not([hidden]),
+html.tissue .pickbar, html.tissue .wo-card, html.tissue .al-card {
+  border-style: solid; border-width: 14px; border-radius: 0;
+  border-image: var(--torn) 40 / 14px / 0 round;
+  background: var(--panel) var(--tp) repeat; background-size: 512px; background-clip: padding-box;
+  box-shadow: none;
+}
+html.tissue .side, html.tissue .feed { padding: 6px 8px; }
+html.tissue .meter { padding: 2px 6px 4px; }
+html.tissue .wire { padding: 2px 6px; }
+html.tissue .sheet { padding: 8px 14px 12px; }
+html.tissue .alert { padding: 2px 6px 4px 14px; position: relative; }
+html.tissue .tile { padding: 2px 6px; border-width: 10px; border-image-width: 10px; background-color: var(--panel-2); }
+html.tissue .mapwrap { border: 0; border-radius: 0; background: #3d63a6 url(art/tissue/tex/sea.png) repeat; background-size: 512px; box-shadow: 0 2px 0 rgba(45,33,24,.08); }
+html.tissue #map { background: transparent; overflow: visible; }
+
+/* coloured tissue variants */
+html.tissue .tile.mine, html.tissue .tile.owned { border-image-source: url(art/tissue/ui/panel-paper-ochre.png); background-color: #f6e2b8; background-image: url(art/tissue/ui/tile-paper-ochre.webp); background-blend-mode: soft-light; }
+html.tissue .tile.sel { border-image-source: url(art/tissue/ui/panel-paper-ink.png); background: #3a2c22 url(art/tissue/ui/tile-paper-ink.webp); color: #f6efe0; background-clip: padding-box; }
+html.tissue .tile.sel .ts, html.tissue .tile.sel .tp em { color: #d9cbb2; }
+html.tissue .tile.sel .tc { color: #f2a07f; }
+html.tissue .tile.cap { border-width: 14px; border-style: solid; }
+html.tissue .tile.dim { opacity: .6; filter: saturate(.6); }
+html.tissue .wo-card { border-image-source: url(art/tissue/ui/panel-paper-blue.png); background-color: #dfeaf3; }
+html.tissue .al-card { background-color: #efe6f2; }
+html.tissue .al-card.c1 { background-color: #f6e4ea; }
+html.tissue .al-card.c2 { background-color: #e5eaf6; }
+
+/* alert flags: a small torn tissue tab instead of a 4px bar */
+html.tissue .alert { border-left-width: 14px; }
+html.tissue .alert::before { content: ''; position: absolute; left: -3px; top: 8px; width: 6px; height: calc(100% - 12px); background: url(art/tissue/ui/strip-paper-red.png) center / 100% 100%; transform: rotate(1deg); }
+html.tissue .alert.wo::before { background-image: url(art/tissue/ui/strip-paper-blue.png); }
+html.tissue .alert.bad::before { background-image: url(art/tissue/ui/strip-rock.png); }
+html.tissue .alert .a-head { font-family: var(--display); font-size: 16px; color: var(--muted); }
+html.tissue .alert .a-tag { font-weight: 400; }
+html.tissue .alert .a-text { font-size: 14px; }
+html.tissue .alert .a-x { color: var(--muted); font-family: var(--display); font-size: 22px; }
+
+/* ---------- buttons: torn tissue chips ---------- */
+html.tissue .btn, html.tissue .speed button, html.tissue .segbtn button, html.tissue .fitbtn, html.tissue .side-close, html.tissue .newsfab {
+  border-style: solid; border-width: 8px 10px; border-radius: 0;
+  border-image: url(art/tissue/ui/btn-paper.png) 22 26 fill / 8px 10px / 0 stretch;
+  background: transparent; color: var(--text); box-shadow: none;
+  font-family: var(--display); font-weight: 400; font-size: 18px; line-height: 1.05; padding: 2px 6px;
+}
+html.tissue .btn:hover:not(:disabled), html.tissue .speed button:hover { filter: brightness(1.04) drop-shadow(0 2px 0 rgba(45, 33, 24, .18)); transform: translateY(-1px); }
+html.tissue .btn:active:not(:disabled) { transform: translateY(1px); filter: none; }
+html.tissue .btn.primary, html.tissue .speed button[aria-pressed="true"], html.tissue .segbtn button[aria-pressed="true"] {
+  border-image-source: url(art/tissue/ui/btn-paper-red.png); color: #fff7ec; background: transparent; font-weight: 400;
+  text-shadow: 0 1px 0 rgba(90, 20, 8, .35);
+}
+html.tissue .btn:disabled { opacity: .5; filter: grayscale(.6); }
+html.tissue .speed, html.tissue .segbtn { border: 0; border-radius: 0; overflow: visible; gap: 2px; }
+html.tissue .speed button + button, html.tissue .segbtn button + button { border-left-width: 10px; }
+html.tissue .speed button { min-width: 44px; }
+html.tissue .btn.xbtn { font-size: 24px; }
+html.tissue .newsfab { border-width: 10px; border-image: url(art/tissue/ui/btn-paper-ochre.png) 22 26 fill / 10px / 0 stretch; color: var(--text); }
+html.tissue .newsfab .nbadge { background: var(--you); color: #fff7ec; font-family: var(--display); border-radius: 40% 55% 45% 60%; }
+html.tissue .qbtn, html.tissue .alert .a-q { border: 1.5px solid var(--muted); border-radius: 46% 54% 50% 50%; font-family: var(--display); font-size: 15px; color: var(--text); background: rgba(255, 252, 244, .7); }
+html.tissue .linkbtn { color: var(--wo); text-decoration-thickness: 1.5px; text-decoration-style: wavy; text-underline-offset: 3px; }
+
+/* ---------- type ---------- */
+html.tissue .brand { font-family: var(--display); font-weight: 400; font-size: 34px; color: var(--you); line-height: .9; transform: rotate(-2deg); text-shadow: 1px 1px 0 rgba(45, 33, 24, .15); }
+html.tissue .brand small { font-family: var(--body); font-size: 12px; color: var(--muted); transform: rotate(2deg); }
+html.tissue .eyebrow, html.tissue .readout span:first-child, html.tissue .map-hint, html.tissue .tile .ts, html.tissue .meter .eyebrow {
+  font-family: var(--display); font-size: 17px; color: var(--muted); line-height: 1.05;
+}
+html.tissue .meter .eyebrow { font-size: 17px; }
+html.tissue .readout { font-family: var(--body); }
+html.tissue .readout b { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: .9; }
+html.tissue .readout.clout b { color: var(--you); }
+html.tissue .crate { font-family: var(--body); color: var(--ok); font-size: 12px; }
+html.tissue .sheet-head h2, html.tissue .branch h3, html.tissue .tile .tn:not(.sm) { font-family: var(--display); font-weight: 400; line-height: 1; }
+html.tissue .sheet-head h2 { font-size: 44px; color: var(--text); }
+html.tissue .branch h3 { font-size: 26px; }
+html.tissue .tile .tn:not(.sm) { font-size: min(var(--tn), 17cqi); }
+html.tissue .tile .tn.sm { font-family: var(--body); font-weight: 700; }
+html.tissue .tile .tc { font-family: var(--display); font-size: 19px; color: var(--you); }
+html.tissue .tile .tp em { font-family: var(--body); }
+html.tissue h1, html.tissue h2, html.tissue h3 { font-family: var(--display); font-weight: 400; }
+html.tissue .meter .val { font-family: var(--display); font-size: 26px; line-height: 1; }
+html.tissue .wire li span { font-family: var(--display); font-size: 15px; }
+html.tissue .chip { font-family: var(--body); font-size: 12.5px; border: 1.5px solid var(--line); border-radius: 48% 52% 50% 46% / 60% 50% 55% 45%; background: rgba(255, 252, 244, .6); }
+html.tissue .node text, html.tissue .bubble text, html.tissue .ping text, html.tissue .actfx .fxlbl { font-family: var(--display); }
+
+/* ---------- meters: crayon track + torn tissue strip ---------- */
+html.tissue .meter .track { height: 12px; background: transparent; border-radius: 0; overflow: visible;
+  border-bottom: 2px solid rgba(45, 33, 24, .28); border-radius: 0 0 40% 60% / 0 0 30% 40%; }
+html.tissue .meter .fill { background: url(art/tissue/ui/strip-paper-red.png) right center / auto 150% no-repeat !important; inset: -2px auto -1px 0; }
+html.tissue .m-noto .fill { background-image: url(art/tissue/ui/strip-rock.png) !important; }
+html.tissue .m-legit .fill { background-image: url(art/tissue/ui/strip-grass.png) !important; }
+html.tissue .m-wo .fill { background-image: url(art/tissue/ui/strip-paper-blue.png) !important; }
+html.tissue .meter .goal { width: 3px; background: var(--text); border-radius: 2px; transform: rotate(4deg); opacity: .75; }
+html.tissue .meter .ntick { background: var(--muted); }
+html.tissue .pips { gap: 6px; }
+html.tissue .pips i { height: 12px; background: transparent; border: 1.5px solid var(--line); border-radius: 30% 60% 40% 55%; transform: rotate(var(--r, -3deg)); }
+html.tissue .pips i:nth-child(2n) { --r: 4deg; }
+html.tissue .pips i.on { background: url(art/tissue/ui/strip-paper-blue.png) center / 300% 160%; border-color: var(--wo); }
+html.tissue .tile .tp i { height: 10px; background: transparent; border: 1.5px solid var(--line); border-radius: 40% 60% 50% 45%; }
+html.tissue .tile .tp i.on { background: url(art/tissue/ui/strip-paper-red.png) center / 400% 160%; border-color: var(--you); }
+
+/* ---------- overlays ---------- */
+html.tissue .overlay { background: rgba(58, 44, 30, .42); backdrop-filter: blur(1.5px) sepia(.3); }
+html.tissue #wtSpot { box-shadow: 0 0 0 9999px rgba(58, 44, 30, .55); }
+html.tissue #wtLayer.nodim::before { background: rgba(58, 44, 30, .55); }
+html.tissue .branch { border-top: 0; padding-top: 4px; background: url(art/tissue/ui/strip-rock.png) top left / 100% 7px no-repeat; }
+html.tissue .branch.is-mine { background-image: url(art/tissue/ui/strip-paper-red.png); }
+html.tissue .branch.is-closed { background-image: none; }
+html.tissue .side-top .btn { box-shadow: none; }
+
+/* ---------- map ---------- */
+html.tissue .t-terr { fill: var(--you); stroke: rgba(45, 33, 24, .5); stroke-width: 1.1; stroke-dasharray: 5 2 1 2; }
+html.tissue .t-terr.t-terr:hover { stroke: #2d2118; stroke-width: 2; stroke-dasharray: none; filter: none; }
+html.tissue .t-terr.t-terr.sel { stroke: #2d2118; stroke-width: 3; stroke-dasharray: none; filter: drop-shadow(0 0 2px rgba(255, 250, 238, .9)); }
+html.tissue .t-terr.wo-member { stroke: var(--wo); stroke-width: 2; stroke-dasharray: none; }
+html.tissue .t-terr.wo-signed { stroke: var(--wo); stroke-width: 3.2; stroke-dasharray: none; }
+html.tissue .t-terr.gc-member { stroke: var(--danger); }
+html.tissue .node .base { fill: #fbf8f0; fill-opacity: .5; stroke: #5b4636; stroke-width: 1.6; }
+html.tissue .node.held .base { stroke: var(--you); stroke-width: 3; }
+html.tissue .node.sel .base { stroke: #2d2118; stroke-width: 3; }
+html.tissue .node .inkfill { fill: var(--you); opacity: .92; }
+html.tissue .node text { font-size: 15px; fill: #2d2118; paint-order: stroke; stroke: rgba(251, 248, 240, .92); stroke-width: 3.6px; stroke-linejoin: round; }
+html.tissue .node text.pct { fill: var(--you); font-size: 14px; }
+html.tissue .node text.best { fill: var(--star); }
+html.tissue .node text.stamp { fill: var(--wo); font-size: 13px; }
+html.tissue .edge { stroke: #4b3a2c; stroke-width: 1.8; opacity: .7; stroke-linecap: round; }
+html.tissue .edge.trade { stroke-dasharray: 1 6; stroke-width: 2.6; }
+html.tissue .edge.hot, html.tissue .edge.new { stroke: var(--you); opacity: .9; }
+html.tissue .bubble circle:not(.bhit) { fill: var(--you); stroke: #fbf8f0; stroke-width: 2.5; }
+html.tissue .bubble text { fill: #fff7ec; font-size: 15px; }
+html.tissue .ping text { stroke: rgba(251, 248, 240, .95); font-size: 16px; }
+html.tissue .actfx .fxlbl { stroke: rgba(251, 248, 240, .9); }
+html.tissue .basering .bg { stroke: #fbf8f0; }
+html.tissue .unrestb circle { fill: #fbf8f0; }
+html.tissue .fxl .bdg, html.tissue .basering .crown { stroke: #fbf8f0; }
+html.tissue .fxl .ico { fill: #fbf8f0; }
+html.tissue .fxl .ico-line { stroke: #fbf8f0; }
+html.tissue .legend, html.tissue .map-hint { color: #f6efe0; text-shadow: 0 1px 2px rgba(20, 30, 60, .6); }
+html.tissue .tools .btn { background: transparent; font-size: 16px; }
+html.tissue .tools .btn { border-image-source: url(art/tissue/ui/btn-paper.png); }
+
+/* ---------- small bits ---------- */
+html.tissue .rstrip .wall, html.tissue .irows b.bad { color: var(--danger); }
+html.tissue .newbest { color: var(--text); }
+html.tissue .rank-row .rk.m2 { background: #c9d4e8; }
+html.tissue .lang { border-color: var(--line); }
+html.tissue .all .ashield text { fill: #fbf8f0; }
+html.tissue .all .ashield .crown, html.tissue .all .atag.lead text { fill: var(--star); }
+html.tissue .all .atag.lead rect { stroke: var(--star); }
+html.tissue .setline input[type=range], html.tissue .setchk input { accent-color: var(--you); }
+html.tissue input, html.tissue select, html.tissue textarea { background: #fffdf7; color: var(--text); border: 1.5px solid var(--line); border-radius: 3px; font-family: var(--body); }
+html.tissue hr { border: 0; height: 6px; background: url(art/tissue/ui/strip-rock.png) center / 100% 100% no-repeat; opacity: .5; }
+html.tissue a { color: var(--wo); }
+
+/* desktop shell */
+@media (min-width: 1101px) and (min-height: 601px) and (pointer: fine) {
+  html.tissue .feed .alert { background-color: var(--panel-2); }
+  html.tissue .tools .btn, html.tissue .layers:not([hidden]) { background-color: transparent; }
+  html.tissue .layers:not([hidden]) { background: var(--panel) var(--tp); background-clip: padding-box; }
+}
+/* phones: thinner torn edges so panels keep their room */
+@media (max-width: 760px) {
+  html.tissue .side, html.tissue .feed, html.tissue .meter, html.tissue .wire, html.tissue .sheet, html.tissue .alert, html.tissue .tile,
+  html.tissue #wtCard, html.tissue .pickbar, html.tissue .wo-card, html.tissue .al-card { border-width: 10px; border-image-width: 10px; }
+  html.tissue .brand { font-size: 26px; }
+  html.tissue .readout b { font-size: 24px; }
+  html.tissue .meter .val { font-size: 21px; }
+  html.tissue .meter .eyebrow { font-size: 14px; }
+  html.tissue .sheet-head h2 { font-size: 34px; }
+  html.tissue .btn, html.tissue .speed button { font-size: 17px; }
+  html.tissue .side { border-image-outset: 0; }
+}
+
+/* ---------- pictures (cut tissue, tools/tissue/pictures.py) ---------- */
+html.tissue .sheet.intro::after { content: ''; position: absolute; right: 10px; top: 4px; width: 128px; height: 162px; background: url(art/tissue/pic/ug.png) center / contain no-repeat; pointer-events: none; transform: rotate(3deg); }
+html.tissue .sheet.intro > h1, html.tissue .sheet.intro > .page > h1, html.tissue .sheet.intro > h2, html.tissue .sheet.intro .eyebrow, html.tissue .sheet.intro .page > h1 + p, html.tissue .sheet.intro > h1 + p { padding-right: 130px; }
+html.tissue .sheet.auth::after { width: 104px; height: 132px; }
+html.tissue .sheet.decision { position: relative; padding-right: 120px; }
+html.tissue .sheet.decision::after { content: ''; position: absolute; right: 8px; top: 8px; width: 104px; height: 104px; background: url(art/tissue/pic/path-ideo.png) center / contain no-repeat; transform: rotate(-4deg); }
+html.tissue .readout.clout { padding-left: 36px; background: url(art/tissue/pic/meat.png) left 2px / 34px no-repeat; }
+html.tissue .tile[data-b], html.tissue .tile[data-adom] { background-repeat: no-repeat, repeat; background-size: 62px, 512px; background-position: right 2px bottom 2px, 0 0; }
+html.tissue .tile[data-adom] { background-size: 40px, 512px; background-position: right 0 top 0, 0 0; }
+html.tissue .tile[data-b] > *, html.tissue .tile[data-adom] > * { position: relative; }
+html.tissue .tile[data-b="ideo"], html.tissue .tile[data-adom="ideo"] { background-image: url(art/tissue/pic/path-ideo.png), var(--tp); }
+html.tissue .tile[data-b="eco"], html.tissue .tile[data-adom="eco"] { background-image: url(art/tissue/pic/path-eco.png), var(--tp); }
+html.tissue .tile[data-b="mil"], html.tissue .tile[data-adom="mil"] { background-image: url(art/tissue/pic/path-mil.png), var(--tp); }
+html.tissue .tile[data-b="dip"], html.tissue .tile[data-adom="dip"] { background-image: url(art/tissue/pic/path-dip.png), var(--tp); }
+html.tissue .tile[data-b="faith"] { background-image: url(art/tissue/pic/path-faith.png), var(--tp); }
+html.tissue .tile[data-b="covert"] { background-image: url(art/tissue/pic/path-covert.png), var(--tp); }
+html.tissue .tile[data-b="under"] { background-image: url(art/tissue/pic/path-under.png), var(--tp); }
+html.tissue .tile[data-b="spin"] { background-image: url(art/tissue/pic/path-spin.png), var(--tp); }
+html.tissue .tile[data-b="guard"] { background-image: url(art/tissue/pic/guard.png), var(--tp); background-size: 54px, 512px; padding-right: 64px; }
+html.tissue .tile[data-b="ideo"] { --pic: url(art/tissue/pic/path-ideo.png); }
+html.tissue .tile[data-b="eco"] { --pic: url(art/tissue/pic/path-eco.png); }
+html.tissue .tile[data-b="mil"] { --pic: url(art/tissue/pic/path-mil.png); }
+html.tissue .tile[data-b="dip"] { --pic: url(art/tissue/pic/path-dip.png); }
+html.tissue .tile[data-b="faith"] { --pic: url(art/tissue/pic/path-faith.png); }
+html.tissue .tile[data-b="covert"] { --pic: url(art/tissue/pic/path-covert.png); }
+html.tissue .tile[data-b="under"] { --pic: url(art/tissue/pic/path-under.png); }
+html.tissue .tile[data-b="spin"] { --pic: url(art/tissue/pic/path-spin.png); }
+html.tissue .tile.mine[data-b] { background-image: var(--pic, none), url(art/tissue/ui/tile-paper-ochre.webp); }
+html.tissue .tile.dim[data-b] { background-blend-mode: luminosity, normal; }
+@media (max-width: 760px) {
+  html.tissue .sheet.intro::after { width: 74px; height: 94px; right: 4px; top: 2px; }
+  html.tissue .sheet.intro > h1, html.tissue .sheet.intro > .page > h1, html.tissue .sheet.intro > h2, html.tissue .sheet.intro .eyebrow { padding-right: 70px; }
+  html.tissue .sheet.decision { padding-right: 12px; }
+  html.tissue .sheet.decision::after { width: 62px; height: 62px; }
+  html.tissue .readout.clout { padding-left: 28px; background-size: 26px; }
+  html.tissue .tile[data-b], html.tissue .tile[data-adom] { background-size: 46px, 512px; }
+  html.tissue .tile[data-adom] { background-size: 34px, 512px; }
+  html.tissue .tile[data-b="guard"] { padding-right: 44px; background-size: 40px, 512px; }
+  html.tissue .sheet.intro .page > h1 + p, html.tissue .sheet.intro > h1 + p { padding-right: 0; }
+  html.tissue .bar .acct { min-width: max-content; }
+  html.tissue .speed button { min-width: 38px; font-size: 16px; padding: 2px 3px; }
+  html.tissue .bar { gap: 6px 8px; }
+}
