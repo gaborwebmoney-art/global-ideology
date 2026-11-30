@@ -19,7 +19,7 @@ html = html.replace(/<link rel="manifest"[^>]*>\s*/g, '');                      
 html = html.replace(/<small id="giVer">[^<]*<\/small>/, `<small id="giVer">v${ver}</small>`);
 if (/\shref="\/|\ssrc="\//.test(html)) { console.error('[x] absolute paths found; itch needs relative ones'); process.exit(1); }
 fs.writeFileSync(path.join(stage, 'index.html'), html);
-for (const d of ['fonts', 'icons', 'audio', 'art']) fs.cpSync(path.join(root, d), path.join(stage, d), { recursive: true });
+for (const d of ['fonts', 'icons', 'audio', 'art/tissue/map', 'art/tissue/ui', 'art/tissue/pic']) fs.cpSync(path.join(root, d), path.join(stage, d), { recursive: true });
 
 // limits from itch.io's HTML5 docs: <= 1000 files, <= 240-char paths, <= 200 MB per file, <= 500 MB in all
 const files = [];

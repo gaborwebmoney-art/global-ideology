@@ -51,7 +51,7 @@ html.tissue .wire { padding: 2px 6px; }
 html.tissue .sheet { padding: 8px 14px 12px; }
 html.tissue .alert { padding: 2px 6px 4px 14px; position: relative; }
 html.tissue .tile { padding: 2px 6px; border-width: 10px; border-image-width: 10px; background-color: var(--panel-2); }
-html.tissue .mapwrap { border: 0; border-radius: 0; background: #3d63a6 url(art/tissue/tex/sea.png) repeat; background-size: 512px; box-shadow: 0 2px 0 rgba(45,33,24,.08); }
+html.tissue .mapwrap { border: 0; border-radius: 0; background: #3d63a6 url(art/tissue/ui/tile-sea.webp) repeat; background-size: 512px; box-shadow: 0 2px 0 rgba(45,33,24,.08); }
 html.tissue #map { background: transparent; overflow: visible; }
 
 /* coloured tissue variants */

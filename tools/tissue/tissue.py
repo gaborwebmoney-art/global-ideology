@@ -266,7 +266,7 @@ def build_ui():
     for i, role in enumerate(('paper-ochre', 'paper-red', 'paper-blue', 'grass', 'rock')):
         alpha_piece(480, 40, role, pad=6, amp=2.0, seed=60 + i, rim=1.2, shadow=0.0).save(os.path.join(UI, f'strip-{role}.png'), optimize=True)
     # page ground tile + panel texture tiles for CSS backgrounds
-    for role in ('board', 'paper', 'paper-ochre', 'paper-blue', 'paper-red', 'paper-ink'):
+    for role in ('board', 'paper', 'paper-ochre', 'paper-blue', 'paper-red', 'paper-ink', 'sea'):
         Image.open(os.path.join(TEX, role + '.png')).convert('RGB').save(os.path.join(UI, f'tile-{role}.webp'), quality=80)
     print('ui ok')
 
