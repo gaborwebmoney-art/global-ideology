@@ -254,3 +254,17 @@ html.tissue .tile.dim[data-b] { background-blend-mode: luminosity, normal; }
   html.tissue .speed button { min-width: 38px; font-size: 16px; padding: 2px 3px; }
   html.tissue .bar { gap: 6px 8px; }
 }
+
+/* ---------- decisions, resistance strip, skill detail ---------- */
+html.tissue .choice { border-style: solid; border-width: 10px; border-radius: 0; border-image: url(art/tissue/ui/panel-paper.png) 40 / 10px / 0 round; background: #f6efdf var(--tp); background-clip: padding-box; padding: 4px 8px; }
+html.tissue .choice:hover:not(:disabled) { border-image-source: url(art/tissue/ui/panel-paper-ochre.png); background-color: #f6e2b8; }
+html.tissue .choice b { font-family: var(--display); font-weight: 400; font-size: 20px; }
+html.tissue .choice .cost { font-family: var(--display); font-size: 16px; }
+html.tissue .rstrip { border-style: solid; border-width: 10px; border-radius: 0; border-image: url(art/tissue/ui/panel-paper-ochre.png) 40 / 10px / 0 round; background: #f7e6c2 url(art/tissue/ui/tile-paper-ochre.webp); background-blend-mode: soft-light; background-clip: padding-box; padding: 2px 6px; }
+html.tissue .rstrip .weak { color: #8a5a10; }
+html.tissue .rstrip > div > div, html.tissue .rstrip .bars > div { border-radius: 0; }
+html.tissue .ustate { font-family: var(--body); }
+html.tissue .ustate.poor { color: var(--danger); }
+html.tissue .btn.big { font-size: 22px; border-width: 10px 14px; border-image-width: 10px 14px; border-image-repeat: round; }
+html.tissue .irows > div { border-bottom: 1px dashed var(--line); }
+html.tissue .udetail .bt { border-top: 1.5px dashed var(--line); }

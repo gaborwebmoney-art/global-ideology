@@ -328,11 +328,23 @@ def map_world():
 def map_valley(out_name='valley.webp'):
     """map 1 from the v41 generator data (art/tissue/valley.npz: land, biome, lab, rivers, trees, peaks, dunes)."""
     Z = np.load(os.path.join(ART, 'valley.npz'), allow_pickle=True)
-    B0 = Z['biome']; h0, w0 = B0.shape
-    W, H = 2048, 1192; sx, sy = W / w0, H / h0
-    def up(m): return np.array(Image.fromarray((m * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)) > 127
-    B = np.array(Image.fromarray(B0.astype(np.uint8)).resize((W, H), Image.NEAREST))
-    land = up(Z['land'] & (B0 != 7))
+    B0 = Z['biome'].copy(); h0, w0 = B0.shape
+    LAND0 = Z['land'].copy()
+    # the generator left a 1-6 px sea/beach rim on the frame; overwrite it with the next inner row so mirrored land has no seam
+    E = 6
+    for arr in (B0, LAND0):
+        arr[:E, :] = arr[E:E + 1, :]; arr[-E:, :] = arr[-E - 1:-E, :]; arr[:, :E] = arr[:, E:E + 1]; arr[:, -E:] = arr[:, -E - 1:-E]
+    CW, CH = 2048, 1192; sx, sy = CW / w0, CH / h0; O = 2 * PAD
+    W, H = CW + 2 * O, CH + 2 * O
+    # land that touches the frame continues past it (mirrored), then breaks off in a ragged coast
+    def padm(m): return np.pad(m, ((O, O), (O, O)), mode='reflect')
+    def up(m): return padm(np.array(Image.fromarray((m * 255).astype(np.uint8)).resize((CW, CH), Image.BILINEAR)) > 127)
+    B = padm(np.array(Image.fromarray(B0.astype(np.uint8)).resize((CW, CH), Image.NEAREST)))
+    core = np.zeros((H, W), bool); core[O:O + CH, O:O + CW] = True
+    rr = np.random.default_rng(77); nz = gaussian_filter(rr.standard_normal((H, W)), 28); nz /= nz.std()
+    keep = core | (distance_transform_edt(~core) < 70 + 55 * nz)
+    land = up(LAND0 & (B0 != 7)) & keep
+    B = np.where(keep, B, 0)
     c = Canvas(H, W, 'sea', 7, 1.0)
     sea_d = distance_transform_edt(~land)
     waves(c, sea_d > 50, 240, 4)
@@ -345,6 +357,7 @@ def map_valley(out_name='valley.webp'):
     sm = lambda m, r=4: gaussian_filter(m.astype(float), r) > 0.5
     for b, role in ((6, 'beach'), (3, 'sand'), (2, 'forest'), (5, 'rock'), (4, 'snow')):
         m = sm(B == b)
+        if b == 6: m &= sea_d < 40          # no beach lines along the old frame edge
         if m.any(): c.piece(m, role, amp=5, scale=6, seed=50 + b)
     # lake
     lake = sm(B == 7)
@@ -353,12 +366,12 @@ def map_valley(out_name='valley.webp'):
     # rivers: torn blue ribbons
     rv = Image.new('L', (W, H), 0); dr = ImageDraw.Draw(rv)
     for line in Z['rivers']:
-        dr.line([(x * sx, y * sy) for x, y in line], fill=255, width=14, joint='curve')
+        dr.line([(x * sx + O, y * sy + O) for x, y in line], fill=255, width=14, joint='curve')
     c.piece(np.array(rv) > 127, 'shallow', amp=2.5, scale=3, seed=60, rim=1.6)
     # dunes
     du = Image.new('L', (W, H), 0); dr = ImageDraw.Draw(du)
     for x, y in Z['dunes']:
-        X, Y = x * sx, y * sy; w = r.uniform(30, 46)
+        X, Y = x * sx + O, y * sy + O; w = r.uniform(30, 46)
         dr.chord([X - w, Y - 16, X + w, Y + 22], 200, 340, fill=255)
     c.piece(np.array(du) > 127, 'paper-ochre', amp=2, scale=3, seed=61, rim=1.4, tint=(0.88, 0.7, 0.5))
     # forest canopy: overlapping torn blobs in 4 batches
@@ -373,12 +386,12 @@ def map_valley(out_name='valley.webp'):
         L = Image.new('L', (W, H), 0); dr = ImageDraw.Draw(L)
         for k, (x, y) in enumerate(pts):
             if k % 4 != g: continue
-            X, Y = x * sx, y * sy; rr = r.uniform(15, 21)
+            X, Y = x * sx + O, y * sy + O; rr = r.uniform(15, 21)
             dr.ellipse([X - rr, Y - rr, X + rr, Y + rr], fill=255)
         c.piece(np.array(L) > 127, 'forest', amp=2.5, scale=3, seed=70 + g, rim=0, shadow=0.35, tint=tints[g])
     # mountains: torn triangles with snow caps, back to front
     for x, y, hgt in sorted(Z['peaks'], key=lambda p: p[1]):
-        X, Y = x * sx, y * sy; w = (40 + hgt * 32); ht = (44 + hgt * 52)
+        X, Y = x * sx + O, y * sy + O; w = (40 + hgt * 32); ht = (44 + hgt * 52)
         L = Image.new('L', (W, H), 0); dr = ImageDraw.Draw(L)
         dr.polygon([(X - w / 2, Y), (X + r.uniform(-5, 5), Y - ht), (X + w / 2, Y)], fill=255)
         c.piece(np.array(L) > 127, 'rock', amp=2.2, scale=3, seed=int(x * 7 + y), rim=1.6, tint=tuple(r.uniform(0.85, 1.08, 3)))

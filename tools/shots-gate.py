@@ -82,6 +82,22 @@ def run_size(p, kind, port, out):
             time.sleep(0.3)
         except Exception as e:
             print('   skip', name, e)
+    def snap(open_js, name, close_js="document.querySelectorAll('.overlay').forEach(o => o.hidden = true)", wait=0.8):
+        try:
+            close_popups(pg); pg.evaluate(open_js); time.sleep(wait); shoot(pg, out, name, shots); pg.evaluate(close_js); time.sleep(0.3)
+        except Exception as e:
+            print('   skip', name, str(e)[:120])
+    snap("document.getElementById('openTree').click(); setTimeout(() => document.querySelector('#tree .tile[data-b=\"eco\"]').click(), 300)", '12-skill-path', wait=1.2)
+    snap("(() => { const t = document.querySelector('#map .t-terr[data-id=\"tavaro\"]'); t.dispatchEvent(new MouseEvent('click', {bubbles: true})); setTimeout(() => { const d = document.querySelector('#side .tile[data-adom=\"eco\"]'); if (d) d.click(); }, 300); })()", '13-deeds', "1", wait=1.2)
+    snap("document.getElementById('moreBtn').click(); setTimeout(() => document.getElementById('setOpen').click(), 250)", '14-settings', wait=1.0)
+    snap("document.getElementById('moreBtn').click(); setTimeout(() => document.getElementById('reportOpen').click(), 250)", '15-report', wait=1.0)
+    snap("document.getElementById('moreBtn').click(); setTimeout(() => document.getElementById('tutOpen').click(), 250)", '16-tutorial', wait=1.4)
+    snap("""(() => { const o = document.getElementById('decOv'); document.getElementById('decEyebrow').textContent = 'Decision';
+        document.getElementById('decTitle').textContent = 'A mammoth wanders into the valley';
+        document.getElementById('decText').textContent = 'The Moose Folk want it for a feast. The Elders want it for a carving. Whoever gets it will remember who helped.';
+        document.getElementById('decA').textContent = 'Help the Moose Folk (+Trust, +Smoke)'; document.getElementById('decB').textContent = 'Give it to the Elders (-Smoke)'; o.hidden = false; })()""", '17-decision-mock')
+    snap("""(() => { const o = document.getElementById('endOv'); document.getElementById('endEyebrow').textContent = 'Meet the In-Laws';
+        document.getElementById('endTitle').textContent = 'Every tribe says yes.'; document.getElementById('endText').textContent = 'Sixteen tribes, one Ug. The Council never got its eighth notch.'; o.hidden = false; })()""", '18-end-mock')
     # rulebook from the menu, if present
     try:
         close_popups(pg)

@@ -4,7 +4,10 @@ const CACHE = 'gi-v20';  // replaced at deploy
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'fonts/big-shoulders-display-latin-600-normal.woff2', 'fonts/big-shoulders-display-latin-800-normal.woff2',
   'fonts/ibm-plex-sans-latin-400-normal.woff2', 'fonts/ibm-plex-sans-latin-500-normal.woff2', 'fonts/ibm-plex-sans-latin-600-normal.woff2',
-  'fonts/ibm-plex-mono-latin-400-normal.woff2', 'fonts/ibm-plex-mono-latin-500-normal.woff2'];
+  'fonts/ibm-plex-mono-latin-400-normal.woff2', 'fonts/ibm-plex-mono-latin-500-normal.woff2',
+  // v41 painted tissue
+  'fonts/alegreya-latin-400-normal.woff2', 'fonts/alegreya-latin-700-normal.woff2', 'fonts/caveat-brush-latin-400-normal.woff2', 'fonts/ug-glyphs.woff2',
+  'art/tissue/map/world.webp', 'art/tissue/ui/tile-board.webp', 'art/tissue/ui/tile-paper.webp', 'art/tissue/ui/panel-paper.png', 'art/tissue/ui/btn-paper.png', 'art/tissue/ui/btn-paper-red.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // Same-origin files: the page itself is network-first (so a new version shows on the next launch; falls back to the cache offline or on a slow
