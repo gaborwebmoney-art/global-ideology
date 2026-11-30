@@ -145,40 +145,39 @@ def guard():   # Big Cousins: two big figures
     save(c, 'guard')
 
 
-def ug(name='ug', club=True, size=360):
-    """Ug: stocky, round head, heavy brow, hide tunic with a ragged hem, a club. Gender left open."""
-    W, H = 600, 760
-    c = ACanvas(H, W, 21, 0.6)
-    def m(fn): L = Image.new('L', (W, H), 0); fn(ImageDraw.Draw(L)); return np.array(L) > 127
-    # legs
-    c.piece(m(lambda d: (d.polygon([(220, 520), (280, 520), (275, 705), (215, 705)], fill=255), d.polygon([(320, 520), (380, 520), (385, 705), (325, 705)], fill=255))), 'beach', amp=4, scale=4, seed=1, tint=SKIN)
-    c.piece(m(lambda d: (d.ellipse([180, 680, 290, 735], fill=255), d.ellipse([310, 680, 420, 735], fill=255))), 'rock', amp=3, scale=3, seed=2, tint=(0.8, 0.65, 0.5))
-    # arms
-    c.piece(m(lambda d: (capsule(d, 165, 330, 120, 500, 62), capsule(d, 435, 330, 480, 470, 62))), 'beach', amp=4, scale=4, seed=3, tint=SKIN)
-    # tunic with ragged hem
-    hem = [(150, 560)] + [(150 + i * 30, 560 + (28 if i % 2 else -6)) for i in range(1, 11)] + [(450, 560)]
-    c.piece(m(lambda d: d.polygon([(190, 300), (410, 300), (460, 560)] + hem[::-1][1:-1] + [(140, 560)], fill=255)), 'rock', amp=5, scale=5, seed=4, tint=(1.02, 0.86, 0.7))
-    c.piece(m(lambda d: d.polygon([(190, 300), (300, 300), (360, 560), (300, 575), (250, 330)], fill=255)), 'sand', amp=3, scale=4, seed=5, tint=(0.75, 0.6, 0.45), rim=0, shadow=0.15, opacity=0.8)
-    # head
-    c.piece(m(lambda d: d.ellipse([175, 70, 425, 330], fill=255)), 'beach', amp=4, scale=5, seed=6, tint=SKIN)
-    # hair
-    c.piece(m(lambda d: d.polygon([(170, 190), (175, 100), (220, 55), (300, 40), (380, 55), (430, 110), (430, 190), (400, 135), (360, 105), (300, 120), (240, 105), (200, 140)], fill=255)), 'paper-ink', amp=6, scale=4, seed=7)
-    # brow
-    c.piece(m(lambda d: d.polygon([(205, 175), (395, 175), (385, 205), (215, 205)], fill=255)), 'beach', amp=3, scale=3, seed=8, tint=(0.8, 0.62, 0.48), rim=1.0, shadow=0.25)
-    # eyes (crinkled, smiling), nose, grin
-    c.piece(m(lambda d: (d.arc([228, 205, 278, 245], 200, 340, fill=255, width=9), d.arc([322, 205, 372, 245], 200, 340, fill=255, width=9))), 'paper-ink', amp=1, scale=2, seed=9, rim=0, shadow=0)
-    c.piece(m(lambda d: d.ellipse([268, 222, 335, 272], fill=255)), 'beach', amp=2, scale=2, seed=10, tint=(0.86, 0.68, 0.55), rim=0.8, shadow=0.25)
-    c.piece(m(lambda d: d.arc([240, 245, 360, 300], 20, 160, fill=255, width=10)), 'paper-red', amp=1, scale=2, seed=11, rim=0, shadow=0, tint=(0.6, 0.35, 0.3))
-    if club:
-        c.piece(m(lambda d: d.polygon([(470, 470), (500, 455), (560, 230), (575, 150), (540, 130), (505, 160), (480, 230)], fill=255)), 'rock', amp=5, scale=4, seed=12, tint=(0.9, 0.78, 0.68))
-        c.piece(m(lambda d: d.ellipse([455, 430, 515, 495], fill=255)), 'beach', amp=2, scale=2, seed=13, tint=SKIN)
+def ug(name='ug', club=True, size=360, body=True, res=1):
+    """Ug: stocky, round head, heavy brow, hide tunic with a ragged hem, a club. Gender left open.
+    body=False draws the head only (app icon); res>1 draws on a bigger sheet for sharp large output."""
+    W, H = 600, (760 if body else 345)
+    c = ACanvas(H * res, W * res, 21, 0.6 * res)
+    def m(fn):
+        L = Image.new('L', (W, H), 0); fn(ImageDraw.Draw(L))
+        if res != 1: L = L.resize((W * res, H * res), Image.BILINEAR)
+        return np.array(L) > 127
+    A = lambda v: v * res
+    if body:
+        c.piece(m(lambda d: (d.polygon([(220, 520), (280, 520), (275, 705), (215, 705)], fill=255), d.polygon([(320, 520), (380, 520), (385, 705), (325, 705)], fill=255))), 'beach', amp=A(4), scale=A(4), seed=1, tint=SKIN)
+        c.piece(m(lambda d: (d.ellipse([180, 680, 290, 735], fill=255), d.ellipse([310, 680, 420, 735], fill=255))), 'rock', amp=A(3), scale=A(3), seed=2, tint=(0.8, 0.65, 0.5))
+        c.piece(m(lambda d: (capsule(d, 165, 330, 120, 500, 62), capsule(d, 435, 330, 480, 470, 62))), 'beach', amp=A(4), scale=A(4), seed=3, tint=SKIN)
+        hem = [(150, 560)] + [(150 + i * 30, 560 + (28 if i % 2 else -6)) for i in range(1, 11)] + [(450, 560)]
+        c.piece(m(lambda d: d.polygon([(190, 300), (410, 300), (460, 560)] + hem[::-1][1:-1] + [(140, 560)], fill=255)), 'rock', amp=A(5), scale=A(5), seed=4, tint=(1.02, 0.86, 0.7))
+        c.piece(m(lambda d: d.polygon([(190, 300), (300, 300), (360, 560), (300, 575), (250, 330)], fill=255)), 'sand', amp=A(3), scale=A(4), seed=5, tint=(0.75, 0.6, 0.45), rim=0, shadow=0.15, opacity=0.8)
+    c.piece(m(lambda d: d.ellipse([175, 70, 425, 330], fill=255)), 'beach', amp=A(4), scale=A(5), seed=6, tint=SKIN, rim=2.2 * res)
+    c.piece(m(lambda d: d.polygon([(170, 190), (175, 100), (220, 55), (300, 40), (380, 55), (430, 110), (430, 190), (400, 135), (360, 105), (300, 120), (240, 105), (200, 140)], fill=255)), 'paper-ink', amp=A(6), scale=A(4), seed=7, rim=2.2 * res)
+    c.piece(m(lambda d: d.polygon([(205, 172), (395, 172), (385, 207), (215, 207)], fill=255)), 'beach', amp=A(3), scale=A(3), seed=8, tint=(0.72, 0.54, 0.42), rim=1.0 * res, shadow=0.3)
+    c.piece(m(lambda d: (d.arc([228, 205, 278, 245], 200, 340, fill=255, width=9), d.arc([322, 205, 372, 245], 200, 340, fill=255, width=9))), 'paper-ink', amp=A(1), scale=A(2), seed=9, rim=0, shadow=0)
+    c.piece(m(lambda d: d.ellipse([268, 222, 335, 272], fill=255)), 'beach', amp=A(2), scale=A(2), seed=10, tint=(0.86, 0.68, 0.55), rim=0.8 * res, shadow=0.25)
+    c.piece(m(lambda d: d.arc([240, 245, 360, 300], 20, 160, fill=255, width=10)), 'paper-red', amp=A(1), scale=A(2), seed=11, rim=0, shadow=0, tint=(0.6, 0.35, 0.3))
+    if body and club:
+        c.piece(m(lambda d: d.polygon([(470, 470), (500, 455), (560, 230), (575, 150), (540, 130), (505, 160), (480, 230)], fill=255)), 'rock', amp=A(5), scale=A(4), seed=12, tint=(0.9, 0.78, 0.68))
+        c.piece(m(lambda d: d.ellipse([455, 430, 515, 495], fill=255)), 'beach', amp=A(2), scale=A(2), seed=13, tint=SKIN)
     c.save(os.path.join(PIC, name + '.png'), (int(W * size / H), size))
 
 
 def build():
     os.makedirs(PIC, exist_ok=True)
     for f in (legend, barter, muscle, feasting, meat, wanderers, mischief, cave, wallpaint, guard): f(); print(f.__name__)
-    ug(); print('ug')
+    ug(); ug('ug-head', size=600, body=False, res=2); print('ug')
 
 
 if __name__ == '__main__':
