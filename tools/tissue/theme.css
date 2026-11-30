@@ -268,3 +268,11 @@ html.tissue .ustate.poor { color: var(--danger); }
 html.tissue .btn.big { font-size: 22px; border-width: 10px 14px; border-image-width: 10px 14px; border-image-repeat: round; }
 html.tissue .irows > div { border-bottom: 1px dashed var(--line); }
 html.tissue .udetail .bt { border-top: 1.5px dashed var(--line); }
+
+/* walkthrough card: compact so it never covers the tribe it asks you to tap */
+html.tissue #wtCard { border-width: 10px; border-image-width: 10px; padding: 2px 8px 4px; font-size: 14px; line-height: 1.32; }
+html.tissue #wtCard h3, html.tissue #wtCard .wt-title, html.tissue #wtCard b.wt-h { font-size: 21px; line-height: 1.05; margin: 2px 0 4px; }
+html.tissue #wtCard p { margin: 2px 0; }
+html.tissue #wtCard .wthead { font-family: var(--display); font-size: 15px; }
+html.tissue #wtCard .wthead .linkbtn { min-height: 26px; padding: 2px 0; }
+@media (min-width: 761px) { html.tissue #wtCard { width: 410px; max-width: 410px; } }
