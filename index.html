@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="gi-platform" content="web">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jEVo21Ml8YDwZuVUz3pWOEYdWigdS5yUaOIYKWh2rW4=' 'sha256-+XmFe0ejONFQt3C2oy1q0YBdry1rNvtQEeMIRelYSwU=' 'sha256-TsFAbk/k0hCMhlpgct5H7gb72eJZGA3qz/s+ENJ3UsA=' 'sha256-XSZyvBdKezylyg+WsLye18NTlSBAA89mNIOxPVXMRh0=' 'sha256-nBK1ud2RtA8yyGQwnU0oLcJvkm6EYjav9Gs4Fbl3otE=' 'sha256-MOC9f44G+bUtq8yfVssGbW2wx93XgSaVRuoLRbyONDY=' https://challenges.cloudflare.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://zixjzbusaflgvkcjektw.supabase.co; frame-src https://challenges.cloudflare.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XJ91AaiGE6BkAuQKuK/oImn9ytQM063tslozc3yn4Kc=' 'sha256-+XmFe0ejONFQt3C2oy1q0YBdry1rNvtQEeMIRelYSwU=' 'sha256-TsFAbk/k0hCMhlpgct5H7gb72eJZGA3qz/s+ENJ3UsA=' 'sha256-fO4fzbwoX8KHny8IBSkFM42p+ExClKWflPQ7x0eUHrQ=' 'sha256-nBK1ud2RtA8yyGQwnU0oLcJvkm6EYjav9Gs4Fbl3otE=' 'sha256-MOC9f44G+bUtq8yfVssGbW2wx93XgSaVRuoLRbyONDY=' https://challenges.cloudflare.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://zixjzbusaflgvkcjektw.supabase.co; frame-src https://challenges.cloudflare.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0d1820">
 <meta name="mobile-web-app-capable" content="yes">
@@ -966,6 +966,7 @@ body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
 .segbtn button + button { border-left: 1px solid var(--line); }
 .segbtn button[aria-pressed="true"] { background: var(--you); color: var(--ink); font-weight: 600; }
 #setOv .lang button { min-height: 34px; padding: 6px 12px; font-size: 12px; }
+html.poki .nopoki { display: none !important; }   /* v10.38-poki: no accounts, ranking, bug reports or outgoing links on Poki */
 html.calm *, html.calm *::before, html.calm *::after { animation: none !important; transition: none !important; }
 html { overscroll-behavior: contain; }
 /* phone landscape and short windows: language, text size and account live in Settings; the header keeps the game controls */
@@ -1027,7 +1028,7 @@ html { overscroll-behavior: contain; }
     <button type="button" class="btn tsbtn" id="tsBtn" aria-label="Text size" title="Text size">Aa</button>
     <button type="button" class="btn tsbtn" id="moreBtn" aria-label="Menu" title="Menu and settings"><span class="mdot">&#8943;</span><span class="mlbl"><span aria-hidden="true">&#9776;</span> <span>Menu</span></span></button>
     <button type="button" class="btn tsbtn" id="musicQuick" aria-label="Music" aria-pressed="true" title="Music on/off">&#9835;</button>
-    <div class="acct" id="acct" hidden><b id="acctEmail"></b><span class="saved" id="savedAt"></span><button class="linkbtn" id="logout">Log out</button></div>
+    <div class="acct nopoki" id="acct" hidden><b id="acctEmail"></b><span class="saved" id="savedAt"></span><button class="linkbtn" id="logout">Log out</button></div>
     <div class="spacer"></div>
     <div class="readout"><span>Week</span><b id="week">0</b></div>
     <div class="readout clout" title="Spend Clout on upgrades and operations. Click amber bubbles on the map to collect more."><span>Clout</span><b id="clout">0</b><button class="crate" type="button" id="cloutRate" aria-label="Clout income per week">+0/wk</button><small id="upkeep" class="upkeep" data-ohelp="1" hidden></small></div>
@@ -1158,7 +1159,7 @@ html { overscroll-behavior: contain; }
     <section class="page"><ol start="6"><li>Guard your base. Its legitimacy (the crown ring on the map and the meter at the bottom) rises with victories and prosperity and falls with uprisings, lost countries and casualties abroad. At 0 the army takes over and you lose. Once your base reaches 60%, letting it fall below 35% for 10 weeks also loses the game. Actions on your own base restore legitimacy. A Contingency Plan lets you move the base once. Holding many countries costs Clout upkeep.</li></ol></section>
     <div class="pnav"><button type="button" class="btn" data-pback>Back</button><span class="pcount" aria-live="polite"></span><button type="button" class="btn primary" data-pnext>Next</button></div>
     <div class="pskip"><button type="button" class="btn" data-pskip>Skip intro</button></div>
-    <div class="row pfinal"><button class="btn primary" id="introGo">Choose a starting country</button><button class="btn" id="introRank" type="button">Global ranking</button><span class="meta">Space pauses. 1, 2, 3 set the speed.</span><p class="tele-note">Anonymous gameplay data is collected to improve the game. You can switch it off in Settings.</p></div>
+    <div class="row pfinal"><button class="btn primary" id="introGo">Choose a starting country</button><button class="btn nopoki" id="introRank" type="button">Global ranking</button><span class="meta">Space pauses. 1, 2, 3 set the speed.</span><p class="tele-note nopoki">Anonymous gameplay data is collected to improve the game. You can switch it off in Settings.</p></div>
   </div>
 </div>
 
@@ -1181,10 +1182,10 @@ html { overscroll-behavior: contain; }
       <div class="gamerow" id="quitAsk" hidden><span id="quitAskText">Start a new game? This one cannot be resumed.</span><button class="btn primary" id="quitYes" type="button">Start over</button><button class="btn" id="quitNo" type="button">Cancel</button></div>
       <p class="goal-lead" id="quitNote">Quit to main menu keeps your game: Continue picks it up in the same week.</p>
     </div>
-    <div class="eyebrow" style="margin-top:14px">Ranking</div>
-    <div class="gamerow"><button class="btn" id="rankOpen" type="button">Global ranking</button> <button class="linkbtn" id="rankMe" type="button" hidden></button></div>
-    <div class="eyebrow" style="margin-top:14px">Feedback</div>
-    <div class="gamerow"><button class="btn" id="reportOpen" type="button">Report a bug</button></div>
+    <div class="eyebrow nopoki" style="margin-top:14px">Ranking</div>
+    <div class="gamerow nopoki"><button class="btn" id="rankOpen" type="button">Global ranking</button> <button class="linkbtn" id="rankMe" type="button" hidden></button></div>
+    <div class="eyebrow nopoki" style="margin-top:14px">Feedback</div>
+    <div class="gamerow nopoki"><button class="btn" id="reportOpen" type="button">Report a bug</button></div>
     <div class="eyebrow" style="margin-top:14px">Unlock goals</div>
     <p class="goal-lead">Each extra upgrade branch stays locked until you reach its goal. Once reached, it is open in every new game.</p>
     <ul class="goals-list" id="goalList"></ul>
@@ -1195,7 +1196,7 @@ html { overscroll-behavior: contain; }
     <div class="eyebrow" style="margin-top:14px">About</div>
     <p class="goal-lead" id="aboutVer">Global Ideology v10.38</p>
     <p class="goal-lead">Music: Pavel Gurishev, made with AI tools, with FM keys and bells by Claude. Sound effects are synthesised in the game.</p>
-    <div class="gamerow"><button class="btn" id="privOpen" type="button">Privacy policy</button></div>
+    <div class="gamerow nopoki"><button class="btn" id="privOpen" type="button">Privacy policy</button></div>
   </div>
 </div>
 <div class="overlay" id="setOv" hidden>
@@ -1216,14 +1217,14 @@ html { overscroll-behavior: contain; }
     <div class="setline"><span class="setlbl">Speed at the start</span><span class="segbtn" role="group" aria-label="Speed at the start" id="setSpd"><button type="button" data-spd="1">1&times;</button><button type="button" data-spd="2">2&times;</button><button type="button" data-spd="3">3&times;</button></span></div>
     <label class="setrow"><input type="checkbox" id="setGate" checked><span>Pause on important news<small>The game pauses when important news arrives. Pick a speed to carry on.</small></span></label>
     <div class="eyebrow" style="margin-top:14px">Account and data</div>
-    <div class="setline"><span class="setlbl" id="setAcctLbl">Playing as a guest</span><button class="btn" id="setAcctBtn" type="button">Log in</button></div>
-    <div id="acctSec" hidden>
+    <div class="setline nopoki"><span class="setlbl" id="setAcctLbl">Playing as a guest</span><button class="btn" id="setAcctBtn" type="button">Log in</button></div>
+    <div id="acctSec" class="nopoki" hidden>
       <div class="setline" id="restoreLine" hidden><span class="setlbl">Purchases<small id="restoreNote">Bought an extra branch on another phone, or it did not open? Restore it here.</small></span><button class="btn" id="setRestore" type="button">Restore purchases</button></div>
       <div class="gamerow" id="delRow"><button class="btn" id="delAcct" type="button">Delete account</button></div>
       <div class="gamerow" id="delAsk" hidden><span>Delete your account and all its data? This cannot be undone.</span><button class="btn primary" id="delYes" type="button">Delete</button><button class="btn" id="delNo" type="button">Cancel</button></div>
       <p class="goal-lead" id="delMsg" hidden></p>
     </div>
-    <label class="setrow"><input type="checkbox" id="setTele" checked><span>Share anonymous gameplay data<small>Sends how each game goes (difficulty, start country, outcome, weeks, score) with a random device ID and no personal details. Crash reports and bug reports you send are not affected by this switch.</small></span></label>
+    <label class="setrow nopoki"><input type="checkbox" id="setTele" checked><span>Share anonymous gameplay data<small>Sends how each game goes (difficulty, start country, outcome, weeks, score) with a random device ID and no personal details. Crash reports and bug reports you send are not affected by this switch.</small></span></label>
     <div class="gamerow" id="wipeRow"><button class="btn" id="setWipe" type="button">Clear data on this device</button></div>
     <div class="gamerow" id="wipeAsk" hidden><span>Delete saved games, profiles, best results and settings on this device? Your online account is not affected.</span><button class="btn primary" id="wipeYes" type="button">Clear</button><button class="btn" id="wipeNo" type="button">Cancel</button></div>
     </div>
@@ -1293,7 +1294,7 @@ html { overscroll-behavior: contain; }
     <h1 id="endTitle"></h1>
     <p id="endText"></p>
     <div class="score" id="endScore" hidden></div>
-    <div class="rank-end" id="endRank" hidden></div>
+    <div class="rank-end nopoki" id="endRank" hidden></div>
     <div class="row"><button class="btn primary" id="again">New game</button><button class="btn" id="contPlay" hidden>Continue playing</button><button class="btn" id="stay">Look at the map</button><button class="btn" id="reportEnd" type="button">Report a bug</button></div>
   </div>
 </div>
@@ -1337,6 +1338,44 @@ html { overscroll-behavior: contain; }
 <script>
 // v10.24: build flavour, set by tools/make-web-zip.js through <meta name="gi-platform"> (web = github.io / app, itch = itch.io)
 window.GI_PLATFORM = (document.querySelector('meta[name="gi-platform"]') || {}).content || 'web';
+// v10.38-poki: Poki.com glue. Inert unless the flavour is poki (node tools/make-web-zip.js poki), which also adds the SDK <script>.
+// Rules followed (Poki requirements): gameplayStart/Stop only on changes, never twice in a row, never during an ad; start only
+// after the player's input; commercialBreak only when play resumes from a pause; audio muted during the ad; no own ad timer.
+window.GIPoki = (() => {
+  const on = window.GI_PLATFORM === 'poki';
+  if (on) document.documentElement.classList.add('poki');
+  let ok = false, done0 = false, playing = false, busy = false, loadedSent = false;
+  const sdk = () => (on && ok && window.PokiSDK) || null;
+  const call = f => { try { const k = sdk(); if (k && typeof k[f] === 'function') k[f](); } catch { /* SDK hiccup: the game goes on */ } };
+  const mute = m => { try { if (window.GIAudio && window.GIAudio.hold) window.GIAudio.hold(m); } catch { /* no audio */ } };
+  const ready = !on ? Promise.resolve() : new Promise(res => {
+    const fin = v => { if (!done0) { done0 = true; ok = v; res(); } };
+    try { if (window.PokiSDK) window.PokiSDK.init().then(() => fin(true), () => fin(false)); else fin(false); } catch { fin(false); }
+    setTimeout(() => fin(false), 6000);   // an SDK that never answers must not hold the game
+  });
+  return {
+    on,
+    get busy() { return busy; },
+    loaded() { if (!on || loadedSent) return; loadedSent = true; ready.then(() => call('gameLoadingFinished')); },
+    // active = the game clock runs and nothing covers the board
+    tick(active) {
+      if (!on || !done0 || busy) return;
+      active = !!active; if (active === playing) return;
+      playing = active; call(active ? 'gameplayStart' : 'gameplayStop');
+    },
+    // a commercial break, then done(); without the SDK (or off Poki) done() runs at once
+    brk(done) {
+      const go = () => { try { if (done) done(); } catch (e) { setTimeout(() => { throw e; }); } };
+      if (!on || !sdk() || typeof window.PokiSDK.commercialBreak !== 'function') { go(); return; }
+      if (busy) return;
+      if (playing) { playing = false; call('gameplayStop'); }
+      busy = true;
+      let fin = false; const end = () => { if (fin) return; fin = true; busy = false; mute(false); go(); };
+      try { Promise.resolve(window.PokiSDK.commercialBreak(() => mute(true))).then(end, end); } catch { end(); }
+      setTimeout(end, 90000);
+    }
+  };
+})();
 // SIM-START
 // ---------- Global Ideology: simulation core (pure, UI-free) ----------
 const TYPES = ['eco', 'mil', 'dip', 'ideo'];
@@ -5564,7 +5603,7 @@ window.GIAccounts = (() => {
       if (t.g && ctx) { const g = t.g.gain, now = ctx.currentTime; g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(to, now + sec); }
       else t.a.volume = to * mVol();
     }
-    const play = t => { try { const p = t.a.play(); if (p && p.catch) p.catch(() => {}); } catch { /* not allowed yet */ } };
+    const play = t => { if (held) { if (!hiddenPaused.includes(t)) hiddenPaused.push(t); return; } try { const p = t.a.play(); if (p && p.catch) p.catch(() => {}); } catch { /* not allowed yet */ } };
     function sync() {
       if (!unlocked) return;
       const main = track('main');
@@ -5581,15 +5620,18 @@ window.GIAccounts = (() => {
       sync();
     }
     ['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, unlock, { capture: true, passive: true }));
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') {
-        hiddenPaused = Object.values(tr).filter(t => !t.a.paused); hiddenPaused.forEach(t => t.a.pause());
+    // quiet while the tab is hidden, and (v10.38-poki) while an ad plays; both must be over before sound comes back
+    let held = false;
+    function quiet(q) {
+      if (q) {
+        Object.values(tr).filter(t => !t.a.paused).forEach(t => { if (!hiddenPaused.includes(t)) hiddenPaused.push(t); t.a.pause(); });
         if (ctx) ctx.suspend().catch(() => {});
       } else {
         if (ctx) ctx.resume().catch(() => {});
         hiddenPaused.forEach(play); hiddenPaused = [];
       }
-    });
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') quiet(true); else if (!held) quiet(false); });
     // ---- FM sound effects
     function fm(t0, f, dur, o) {
       if (!ctx || !sBus) return;
@@ -5625,7 +5667,8 @@ window.GIAccounts = (() => {
         if (kind === 'none' || !unlocked || !cfg.music) return;
         const t = track(kind); t.a.currentTime = 0; fade(t, 1, 0); setTimeout(() => { if (mode === 'cue') play(t); }, 700);
       },
-      sfx
+      sfx,
+      hold(h) { held = !!h; if (held) quiet(true); else if (document.visibilityState !== 'hidden') quiet(false); }
     };
   })();
   window.GIAudio = GIAudio;
@@ -6259,7 +6302,14 @@ window.GIAccounts = (() => {
     box.hidden = false;
   }
 
-  function setSpeed(n) { speed = n; [0, 1, 2, 3].forEach(i => $('sp' + i).setAttribute('aria-pressed', String(i === n))); }
+  function setSpeed(n, now) {
+    // v10.38-poki: play resuming from a pause (start, unpause, closing a sheet) first offers Poki a commercial break
+    if (!now && n && window.GIPoki.on && S && !S.over) {
+      if (window.GIPoki.busy) return;
+      if (!speed) { window.GIPoki.brk(() => { if (S && !S.over && !speed) setSpeed(n, true); }); return; }
+    }
+    speed = n; [0, 1, 2, 3].forEach(i => $('sp' + i).setAttribute('aria-pressed', String(i === n)));
+  }
   const SPEED_CYCLE = () => window.matchMedia('(max-height: 520px) and (orientation: landscape) and (max-width: 700px)').matches;
   // v10.24: in the narrowest layout only the current speed is shown; tapping it steps II -> 1x -> 2x -> 3x -> II
   [0, 1, 2, 3].forEach(i => $('sp' + i).addEventListener('click', () => requestSpeed(SPEED_CYCLE() && i === speed ? (i + 1) % 4 : i)));
@@ -6321,6 +6371,7 @@ window.GIAccounts = (() => {
     // v10.18: an exception in a tick or in render() is reported (once per message) and no longer stops the loop for good
     try {
       const dt = Math.min(1000, now - last); last = now;
+      if (window.GIPoki.on) window.GIPoki.tick(S && !S.over && speed && document.visibilityState === 'visible' && !document.querySelector('.overlay:not([hidden])'));
       if (S && !S.over && speed) {
         acc += dt;
         let ticked = false;
@@ -6342,11 +6393,14 @@ window.GIAccounts = (() => {
     drawEdges(); COUNTRIES.forEach(c => ['counter', 'member', 'signed', 'stamp'].forEach(k => nodeEls[c.id][k].style.display = 'none')); render();
     requestAnimationFrame(loop);
     Acc.init().then(info => {
+      window.GIPoki.loaded();
       $('authNote').textContent = info.note;
       if (info.recovery) { showAuth(info.recovery.session ? 'reset' : 'forgot', info.recovery.error || ''); return; }
       if (S) { showAcct(); GoalSync.flush().catch(() => {}); Store.init(); return; }
-      if (info.session) afterLogin(); else showAuth('login');
-    }).catch(() => showAuth('login'));
+      if (info.session) afterLogin();
+      else if (window.GIPoki.on) Acc.openProfile('Player').then(afterLogin).catch(() => $('authGuest').click());   // Poki: no account screen
+      else showAuth('login');
+    }).catch(() => { window.GIPoki.loaded(); if (window.GIPoki.on) $('authGuest').click(); else showAuth('login'); });
   }
 
   // ---------- accounts, saving and resuming ----------
@@ -6424,6 +6478,7 @@ window.GIAccounts = (() => {
   };
   function authError(t, ok) { $('authErr').textContent = t; $('authErr').classList.toggle('ok', !!ok); }
   function showAuth(mode, msg) {
+    if (window.GIPoki.on) return;   // Poki builds have no accounts
     if (Acc.kind() === 'local' && mode !== 'profile') mode = 'profile';
     authMode = mode; const m = AUTH[mode]; const online = Acc.kind() === 'supabase';
     $('authEyebrow').textContent = m.eyebrow; $('authTitle').textContent = m.title; $('authGo').textContent = m.go;
